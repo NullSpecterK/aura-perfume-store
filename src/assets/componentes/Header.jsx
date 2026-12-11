@@ -77,7 +77,7 @@ export default function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            {user && user.email === 'kaikyono@gmail.com' && (
+            {user?.app_metadata?.role === 'admin' && (
               <Link
                 to="/admin"
                 className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600/20 to-rose-600/20 border border-purple-500/30 text-purple-300 hover:border-purple-400/50 transition-all text-sm"
@@ -126,7 +126,7 @@ export default function Header() {
                   </Link>
                 ))}
                 <div className="pt-4 border-t border-white/10 space-y-2">
-                  {user && user.email === 'kaikyono@gmail.com' && (
+                  {user?.app_metadata?.role === 'admin' && (
                     <Link
                       to="/admin"
                       onClick={() => setIsOpen(false)}

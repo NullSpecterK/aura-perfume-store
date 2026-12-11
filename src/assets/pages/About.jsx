@@ -25,7 +25,7 @@ export default function About() {
           className="max-w-3xl mx-auto text-center mb-20"
         >
           <p className="text-white/60 text-lg leading-relaxed">
-            A Éclat nasceu da paixão de Adriana Eiko Ono por fragrâncias e pela arte de conectar 
+            A Éclat nasceu da paixão por fragrâncias e pela arte de conectar
             pessoas através de perfumes. Cada seleção é feita com cuidado, conhecimento e amor, 
             trazendo o melhor da perfumaria brasileira e internacional para você.
           </p>
@@ -91,7 +91,7 @@ export default function About() {
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-rose-400 flex items-center justify-center mx-auto mb-6 text-3xl font-bold text-black">
               AEO
             </div>
-            <h3 className="text-xl font-serif font-bold text-amber-400 mb-2">Adriana Eiko Ono</h3>
+            <h3 className="text-xl font-serif font-bold text-amber-400 mb-2">Equipe Aura Parfum</h3>
             <p className="text-white/50 text-sm mb-4">Curadora & Fundadora</p>
             <p className="text-white/60 leading-relaxed">
               "Cada perfume é uma história, uma emoção, uma memória. Meu objetivo é ajudar cada pessoa 

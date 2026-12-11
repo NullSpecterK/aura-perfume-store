@@ -4,11 +4,11 @@ import { useState } from 'react';
 
 export default function WhatsAppButton() {
   const [showModal, setShowModal] = useState(false);
-  const phoneNumber = '5515998033593';
-  const displayNumber = '(15) 99803-3593';
+  const phoneNumber = import.meta.env.VITE_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '') || '';
   const message = 'Olá! Tenho interesse nas fragrâncias da Aura Parfum. Vocês entregam em Sorocaba?';
 
   const handleWhatsApp = () => {
+    if (!phoneNumber) return;
     // Try wa.me first (works on most devices)
     const waLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     
@@ -27,6 +27,8 @@ export default function WhatsAppButton() {
       window.open(waLink, '_blank');
     }
   };
+
+  if (!phoneNumber) return null;
 
   return (
     <>
@@ -56,11 +58,6 @@ export default function WhatsAppButton() {
         </motion.span>
       </motion.button>
 
-      {/* Phone number display for accessibility */}
-      <div className="fixed bottom-6 left-6 z-50 px-4 py-2 rounded-full bg-black/80 backdrop-blur-sm border border-white/10 text-white/80 text-sm hidden sm:flex items-center gap-2">
-        <Phone className="w-4 h-4 text-green-400" />
-        <span>{displayNumber}</span>
-      </div>
     </>
   );
 }

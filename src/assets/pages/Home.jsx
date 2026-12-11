@@ -6,7 +6,8 @@ import PerfumeCard from '../componentes/PerfumeCard';
 
 // Helper function for WhatsApp
 const openWhatsApp = (message) => {
-  const phone = '5515998033593';
+  const phone = import.meta.env.VITE_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '') || '';
+  if (!phone) return;
   const encodedMsg = encodeURIComponent(message);
   
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -99,7 +100,7 @@ export default function Home() {
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-lg sm:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Descubra fragrâncias exclusivas com os melhores preços! Entregamos em Sorocaba e região via 99.
+            Descubra fragrâncias exclusivas com os melhores preços! Entregamos em área de entrega a configurar via 99.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -113,10 +114,10 @@ export default function Home() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="flex items-center justify-center gap-4 mt-8">
             <div className="flex items-center gap-2 text-white/70">
               <Phone className="w-5 h-5 text-green-400" />
-              <span className="text-lg font-medium">(15) 99803-3593</span>
+              <span className="text-lg font-medium">Contato não configurado</span>
             </div>
-            <a href="https://instagram.com/japaeikosan" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/50 hover:text-amber-400 transition-colors">
-              <Instagram className="w-5 h-5" /> <span className="text-sm">@japaeikosan</span>
+            <a href="/contato" className="flex items-center gap-2 text-white/50 hover:text-amber-400 transition-colors">
+              <Instagram className="w-5 h-5" /> <span className="text-sm">Perfil social não configurado</span>
             </a>
           </motion.div>
         </motion.div>
@@ -193,7 +194,7 @@ export default function Home() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[{ icon: Gift, title: 'Melhores Preços', desc: 'Descontos exclusivos em todas as marcas', color: 'from-amber-500/20 to-amber-600/20', border: 'border-amber-500/30' }, { icon: Crown, title: '100% Original', desc: 'Produtos autênticos com garantia', color: 'from-purple-500/20 to-purple-600/20', border: 'border-purple-500/30' }, { icon: Truck, title: 'Entrega 99', desc: 'Entregamos em Sorocaba e região', color: 'from-green-500/20 to-green-600/20', border: 'border-green-500/30' }, { icon: Heart, title: 'Seleção Premium', desc: 'Fragrâncias cuidadosamente selecionadas', color: 'from-rose-500/20 to-rose-600/20', border: 'border-rose-500/30' }].map((item, i) => (
+          {[{ icon: Gift, title: 'Melhores Preços', desc: 'Descontos exclusivos em todas as marcas', color: 'from-amber-500/20 to-amber-600/20', border: 'border-amber-500/30' }, { icon: Crown, title: '100% Original', desc: 'Produtos autênticos com garantia', color: 'from-purple-500/20 to-purple-600/20', border: 'border-purple-500/30' }, { icon: Truck, title: 'Entrega 99', desc: 'Entregamos em área de entrega a configurar', color: 'from-green-500/20 to-green-600/20', border: 'border-green-500/30' }, { icon: Heart, title: 'Seleção Premium', desc: 'Fragrâncias cuidadosamente selecionadas', color: 'from-rose-500/20 to-rose-600/20', border: 'border-rose-500/30' }].map((item, i) => (
             <motion.div key={item.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className={`p-6 rounded-2xl bg-gradient-to-br ${item.color} border ${item.border} text-center`}>
               <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${item.color} border ${item.border} flex items-center justify-center mx-auto mb-4`}>
                 <item.icon className="w-6 h-6 text-amber-400" />
@@ -216,7 +217,7 @@ export default function Home() {
                 <p className="text-white/60 text-sm mt-1">Pedidos via WhatsApp • Entrega via 99</p>
               </div>
             </div>
-            <p className="text-white/50 mt-6 max-w-xl mx-auto">Fale no WhatsApp para pedir seu perfume! Entregamos rapidamente em Sorocaba e região via 99.</p>
+            <p className="text-white/50 mt-6 max-w-xl mx-auto">Fale no WhatsApp para pedir seu perfume! Entregamos rapidamente em área de entrega a configurar via 99.</p>
             <button onClick={() => openWhatsApp('Olá! Quero pedir um perfume. Vocês entregam em Sorocaba via 99?')} className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all">
               <MessageCircle className="w-5 h-5" /> Pedir via WhatsApp
             </button>
@@ -286,7 +287,7 @@ export default function Home() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[{ name: 'Marina Silva', text: 'Aura Parfum tem os melhores preços! Comprei meu Malbec por um valor incrível. Super recomendo!', rating: 5 }, { name: 'Carolina Mendes', text: 'Atendimento excepcional via WhatsApp! Adriana me ajudou a escolher o perfume ideal. Ótima experiência!', rating: 5 }, { name: 'Fernanda Costa', text: 'Produtos 100% originais e com descontos amazing. Já sou cliente fiel da Aura Parfum!', rating: 5 }].map((review, i) => (
+          {[{ name: 'Demonstração', text: 'Conteúdo ilustrativo para demonstrar o componente de avaliações.', rating: 5 }].map((review, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10">
               <div className="flex gap-1 mb-4">{[...Array(review.rating)].map((_, j) => (<Star key={j} className="w-5 h-5 text-amber-400 fill-amber-400" />))}</div>
               <p className="text-white/70 mb-6 leading-relaxed">"{review.text}"</p>
@@ -313,8 +314,8 @@ export default function Home() {
               <Link to="/catalogo" className="px-8 py-4 rounded-full border-2 border-amber-500/50 text-amber-400 font-semibold text-lg flex items-center justify-center gap-2 hover:bg-amber-500/10 transition-all">Ver Catálogo</Link>
             </div>
             <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-white/70">
-              <div className="flex items-center gap-2"><Phone className="w-5 h-5 text-green-400" /><span>(15) 99803-3593</span></div>
-              <a href="https://instagram.com/japaeikosan" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-amber-400 transition-colors"><Instagram className="w-5 h-5" /><span>@japaeikosan</span></a>
+              <div className="flex items-center gap-2"><Phone className="w-5 h-5 text-green-400" /><span>Contato não configurado</span></div>
+              <a href="/contato" className="flex items-center gap-2 hover:text-amber-400 transition-colors"><Instagram className="w-5 h-5" /><span>Perfil social não configurado</span></a>
             </div>
           </motion.div>
         </div>

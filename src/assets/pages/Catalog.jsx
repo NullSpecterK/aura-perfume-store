@@ -115,7 +115,7 @@ export default function Catalog() {
             </div>
             <div className="flex items-center gap-3">
               <a
-                href="https://wa.me/5515998033593?text=Olá! Quero pedir um perfume. Vocês entregam em Sorocaba via 99?"
+                href="/contato"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white text-sm font-medium hover:shadow-lg hover:shadow-green-500/30 transition-all"
@@ -323,7 +323,7 @@ export default function Catalog() {
             <Sparkles className="w-16 h-16 text-white/20 mx-auto mb-4" />
             <h3 className="text-xl font-serif text-white mb-2">Nenhum perfume encontrado</h3>
             <p className="text-white/50 mb-6">Fale no WhatsApp para consultar disponibilidade!</p>
-            <a href="https://wa.me/5515998033593?text=Olá! Estou procurando um perfume específico" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 hover:bg-green-500/20 transition-colors inline-flex items-center gap-2">
+            <a href="/contato" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 hover:bg-green-500/20 transition-colors inline-flex items-center gap-2">
               <MessageCircle className="w-4 h-4" /> Chamar no WhatsApp
             </a>
           </div>
@@ -343,7 +343,7 @@ export default function Catalog() {
               <p className="text-green-400 font-medium">Entrega em Sorocaba via 99</p>
             </div>
             <p className="text-white/70 mb-4">Não encontrou? Fale no WhatsApp para pedir!</p>
-            <a href="https://wa.me/5515998033593?text=Olá! Quero pedir um perfume" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all">
+            <a href="/contato" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all">
               <MessageCircle className="w-5 h-5" /> Pedir via WhatsApp
             </a>
           </div>

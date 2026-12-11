@@ -1,9 +1,7 @@
 # AURA Parfum — Loja virtual
 
-**Autor:** Kaiky Yoshio Ono Marins  
-**Portfólio:** [kaikysec.vercel.app](https://kaikysec.vercel.app/)  
-**Demonstração:** [auraparfum.netlify.app](https://auraparfum.netlify.app/)  
-**Categoria:** Desenvolvimento web · E-commerce  
+**Demonstração:** [auraparfum.netlify.app](https://auraparfum.netlify.app/)
+**Categoria:** Desenvolvimento web · E-commerce
 **Status:** Projeto em desenvolvimento
 
 ## Visão geral
@@ -49,4 +47,4 @@ O projeto ainda está em desenvolvimento. Nunca publique a chave Service Role do
 - Integração do front-end com Supabase.
 - Preparação de comandos de desenvolvimento e build.
 
-© 2026 Kaiky Yoshio Ono Marins.
+© 2026 Aura Parfum.

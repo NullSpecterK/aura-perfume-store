@@ -14,8 +14,8 @@ export default function Login() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // If already logged in as admin, redirect to admin
-  if (user && user.email === 'kaikyono@gmail.com') {
+  // Only users with a server-managed admin role may open the panel.
+  if (user?.app_metadata?.role === 'admin') {
     navigate('/admin');
   }
 
@@ -38,9 +38,9 @@ export default function Login() {
 
       if (error) throw error;
 
-      // Check if user is admin
-      if (data.user?.email !== 'kaikyono@gmail.com') {
-        setError('Acesso restrito. Este painel é exclusivo para Kaiky Yoshio Ono Marins.');
+      // Check the server-managed role; never bind authorization to an email in source.
+      if (data.user?.app_metadata?.role !== 'admin') {
+        setError('Acesso restrito a contas autorizadas pelo administrador.');
         await supabase.auth.signOut();
         setLoading(false);
         return;
@@ -100,7 +100,7 @@ export default function Login() {
             </div>
             <h2 className="text-lg font-serif text-white">Acesso Exclusivo</h2>
             <p className="text-white/50 text-sm mt-1">
-              Este painel é restrito para Kaiky Yoshio Ono Marins
+              Este painel é restrito a contas autorizadas.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="seu@email.com"
+                  placeholder="E-mail da conta"
                   required
                   className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-amber-500/50 focus:outline-none text-white placeholder-white/40 transition-colors"
                 />
@@ -172,8 +172,7 @@ export default function Login() {
 
         {/* Footer */}
         <div className="text-center mt-8 text-white/40 text-xs">
-          <p>© 2025 Kaiky Yoshio Ono Marins</p>
-          <p className="mt-1">Desenvolvido com ❤️ por Kaiky Yoshio Ono Marins</p>
+          <p>© 2026 Aura Parfum</p>
         </div>
       </motion.div>
     </div>

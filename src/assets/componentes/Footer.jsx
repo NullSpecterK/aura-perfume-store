@@ -25,15 +25,15 @@ export default function Footer() {
             </Link>
             <p className="text-white/60 text-sm leading-relaxed max-w-md mb-4">
               Descubra fragrâncias exclusivas com os melhores preços! 
-              Entregamos em Sorocaba e região via 99. Fale no WhatsApp para pedir seu perfume!
+              Entregamos em área de entrega a configurar via 99. Fale no WhatsApp para pedir seu perfume!
             </p>
             <div className="flex items-center gap-2 text-white/50 text-sm mb-4">
               <Truck className="w-4 h-4 text-green-400" />
-              <span>Entrega via 99 em Sorocaba e região</span>
+              <span>Entrega via 99 em área de entrega a configurar</span>
             </div>
             <div className="flex gap-4 mt-4">
               <a
-                href="https://wa.me/5515998033593?text=Olá! Tenho interesse nas fragrâncias da Aura Parfum"
+                href="/contato"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-green-400 hover:border-green-400/30 transition-all"
@@ -41,7 +41,7 @@ export default function Footer() {
                 <MessageCircle className="w-5 h-5" />
               </a>
               <a
-                href="https://instagram.com/japaeikosan"
+                href="/contato"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-amber-400 hover:border-amber-400/30 transition-all"
@@ -49,7 +49,7 @@ export default function Footer() {
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="mailto:ja.pa.dri@hotmail.com"
+                href="/contato"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-amber-400 hover:border-amber-400/30 transition-all"
               >
                 <Mail className="w-5 h-5" />
@@ -87,27 +87,27 @@ export default function Footer() {
               <li className="text-white/60">
                 <span className="text-amber-400/80">WhatsApp:</span>
                 <br />
-                <a href="https://wa.me/5515998033593" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
-                  (15) 99803-3593
+                <a href="/contato" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
+                  Contato não configurado
                 </a>
               </li>
               <li className="text-white/60">
                 <span className="text-amber-400/80">Instagram:</span>
                 <br />
-                <a href="https://instagram.com/japaeikosan" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">
-                  @japaeikosan
+                <a href="/contato" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">
+                  Perfil não configurado
                 </a>
               </li>
               <li className="text-white/60">
                 <span className="text-amber-400/80">Email:</span>
                 <br />
-                <a href="mailto:ja.pa.dri@hotmail.com" className="hover:text-amber-400 transition-colors">
-                  ja.pa.dri@hotmail.com
+                <a href="/contato" className="hover:text-amber-400 transition-colors">
+                  Contato não configurado
                 </a>
               </li>
               <li className="text-white/60 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-green-400" />
-                <span>Sorocaba e região</span>
+                <span>área de entrega a configurar</span>
               </li>
             </ul>
           </div>
@@ -119,10 +119,10 @@ export default function Footer() {
         {/* Copyright */}
         <div className="pt-6 text-center">
           <p className="text-white/40 text-sm">
-            © {currentYear} Kaiky Yoshio Ono Marins — Todos os direitos reservados
+            © {currentYear} Aura Parfum — Todos os direitos reservados
           </p>
           <p className="text-white/30 text-xs mt-2 flex items-center justify-center gap-1">
-            Desenvolvido com <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> por Kaiky Yoshio Ono Marins
+            Desenvolvido com <Heart className="w-3 h-3 text-rose-500 fill-rose-500" /> pela equipe Aura Parfum
           </p>
         </div>
       </div>

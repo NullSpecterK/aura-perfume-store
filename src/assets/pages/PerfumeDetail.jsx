@@ -150,7 +150,7 @@ export default function PerfumeDetail() {
 
             {/* CTA Buttons */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="space-y-3">
-              <a href={`https://wa.me/5515998033593?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="w-full py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold text-lg flex items-center justify-center gap-3 hover:shadow-2xl hover:shadow-green-500/30 transition-all hover:scale-[1.02]">
+              <a href="/contato" target="_blank" rel="noopener noreferrer" className="w-full py-4 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold text-lg flex items-center justify-center gap-3 hover:shadow-2xl hover:shadow-green-500/30 transition-all hover:scale-[1.02]">
                 <MessageCircle className="w-6 h-6" />Pedir via WhatsApp
               </a>
               <div className="flex gap-3">

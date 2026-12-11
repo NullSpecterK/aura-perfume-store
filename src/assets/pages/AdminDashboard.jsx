@@ -902,8 +902,7 @@ export default function AdminDashboard() {
 
       {/* Footer */}
       <footer className="border-t border-white/10 py-6 text-center">
-        <p className="text-white/40 text-sm">© 2025 Kaiky Yoshio Ono Marins — Todos os direitos reservados</p>
-        <p className="text-white/30 text-xs mt-2">Desenvolvido com ❤️ por Kaiky Yoshio Ono Marins</p>
+        <p className="text-white/40 text-sm">© 2026 Aura Parfum — Todos os direitos reservados</p>
       </footer>
     </div>
   );

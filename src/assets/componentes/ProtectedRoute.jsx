@@ -12,9 +12,8 @@ export default function ProtectedRoute({ children }) {
     );
   }
 
-  // Only allow specific admin email
-  const adminEmail = 'kaikyono@gmail.com';
-  if (!user || user.email !== adminEmail) {
+  // Admin access must be granted through a server-managed Supabase role.
+  if (!user || user.app_metadata?.role !== 'admin') {
     return <Navigate to="/login" replace />;
   }
 

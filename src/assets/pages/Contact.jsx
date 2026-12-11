@@ -12,36 +12,36 @@ export default function Contact() {
             Entre em Contato
           </h1>
           <p className="text-white/50 mt-4 max-w-2xl mx-auto">
-            Fale no WhatsApp para pedir seu perfume! Entregamos em Sorocaba e região via 99.
+            Fale no WhatsApp para pedir seu perfume! Entregamos em área de entrega a configurar via 99.
           </p>
         </motion.div>
 
         {/* Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          <motion.a href="https://wa.me/5515998033593?text=Olá! Quero pedir um perfume. Vocês entregam em Sorocaba via 99?" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 border border-green-500/20 hover:border-green-500/40 transition-all">
+          <motion.a href="/contato" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 border border-green-500/20 hover:border-green-500/40 transition-all">
             <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
               <MessageCircle className="w-6 h-6 text-green-400" />
             </div>
             <h3 className="text-lg font-serif font-bold text-green-400 mb-2">WhatsApp</h3>
-            <p className="text-white/60">(15) 99803-3593</p>
+            <p className="text-white/60">Contato não configurado</p>
             <p className="text-green-400/80 text-sm mt-2">Clique para pedir →</p>
           </motion.a>
 
-          <motion.a href="https://instagram.com/japaeikosan" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-rose-500/10 border border-purple-500/20 hover:border-purple-500/40 transition-all">
+          <motion.a href="/contato" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-rose-500/10 border border-purple-500/20 hover:border-purple-500/40 transition-all">
             <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-4">
               <Instagram className="w-6 h-6 text-purple-400" />
             </div>
             <h3 className="text-lg font-serif font-bold text-purple-400 mb-2">Instagram</h3>
-            <p className="text-white/60">@japaeikosan</p>
+            <p className="text-white/60">Perfil não configurado</p>
             <p className="text-purple-400/80 text-sm mt-2">Siga-nos →</p>
           </motion.a>
 
-          <motion.a href="mailto:ja.pa.dri@hotmail.com" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-amber-500/20 hover:border-amber-500/40 transition-all">
+          <motion.a href="/contato" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} whileHover={{ scale: 1.02 }} className="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-amber-600/10 border border-amber-500/20 hover:border-amber-500/40 transition-all">
             <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center mb-4">
               <Mail className="w-6 h-6 text-amber-400" />
             </div>
             <h3 className="text-lg font-serif font-bold text-amber-400 mb-2">Email</h3>
-            <p className="text-white/60">ja.pa.dri@hotmail.com</p>
+            <p className="text-white/60">Contato não configurado</p>
             <p className="text-amber-400/80 text-sm mt-2">Enviar email →</p>
           </motion.a>
         </div>
@@ -117,7 +117,7 @@ export default function Contact() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-12 text-center">
           <div className="p-6 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 border border-green-500/20 max-w-xl mx-auto">
             <p className="text-white/70 mb-4">Prefere conversar direto? Chame no WhatsApp!</p>
-            <a href="https://wa.me/5515998033593?text=Olá! Quero pedir um perfume" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all">
+            <a href="/contato" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold hover:shadow-lg hover:shadow-green-500/30 transition-all">
               <MessageCircle className="w-5 h-5" /> Chamar no WhatsApp
             </a>
           </div>
