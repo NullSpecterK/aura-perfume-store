@@ -16,10 +16,10 @@ export function jsonResponse(body, status = 200, extraHeaders = {}) {
 }
 
 export function preflightResponse() {
-  return new Response('', { status: 204, headers: CORS_HEADERS });
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
 export function errorResponse(err, status = 500) {
   console.error('API error:', err);
-  return jsonResponse({ error: err?.message || 'Erro interno' }, status);
+  return jsonResponse({ error: 'Erro interno' }, status);
 }

@@ -55,6 +55,7 @@ function createReq(nodeReq, body) {
   const url = new URL(nodeReq.url, 'http://localhost');
   return {
     method: nodeReq.method,
+    headers: nodeReq.headers,
     query: Object.fromEntries(url.searchParams),
     body,
     url: nodeReq.url,

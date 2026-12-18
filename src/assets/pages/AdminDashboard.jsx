@@ -53,9 +53,9 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       const [perfumesRes, statsRes, videoRes] = await Promise.all([
-        fetch('/api/perfumes'),
-        fetch('/api/stats'),
-        fetch('/api/site-video'),
+        adminFetch('/api/perfumes'),
+        adminFetch('/api/stats'),
+        adminFetch('/api/site-video'),
       ]);
       const perfumesData = await perfumesRes.json();
       const statsData = await statsRes.json();
@@ -92,22 +92,18 @@ export default function AdminDashboard() {
 
     setUploading(true);
     try {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64 = reader.result.split(',')[1];
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fileName: file.name,
-            fileBase64: base64,
-            contentType: file.type,
-          }),
-        });
-        const { url } = await res.json();
-        setFormData(prev => ({ ...prev, [field]: url }));
-      };
-      reader.readAsDataURL(file);
+      const base64 = await readUpload(file);
+      const res = await adminFetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file.name,
+          fileBase64: base64,
+          contentType: file.type,
+        }),
+      });
+      const { url } = await res.json();
+      setFormData(prev => ({ ...prev, [field]: url }));
     } catch (err) {
       console.error('Upload error:', err);
     } finally {
@@ -128,35 +124,31 @@ export default function AdminDashboard() {
     setVideoMessage('');
 
     try {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64 = reader.result.split(',')[1];
-        const uploadRes = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fileName: file.name,
-            fileBase64: base64,
-            contentType: file.type,
-            bucket: 'videos',
-            folder: 'hero',
-          }),
-        });
-        const uploadData = await uploadRes.json();
-        if (!uploadRes.ok) throw new Error(uploadData.error || 'Falha no upload');
+      const base64 = await readUpload(file);
+      const uploadRes = await adminFetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: file.name,
+          fileBase64: base64,
+          contentType: file.type,
+          bucket: 'videos',
+          folder: 'hero',
+        }),
+      });
+      const uploadData = await uploadRes.json();
+      if (!uploadRes.ok) throw new Error(uploadData.error || 'Falha no upload');
 
-        const saveRes = await fetch('/api/site-video', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ videoUrl: uploadData.url }),
-        });
-        const saveData = await saveRes.json();
-        if (!saveRes.ok) throw new Error(saveData.error || 'Falha ao salvar vídeo');
+      const saveRes = await adminFetch('/api/site-video', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ videoUrl: uploadData.url }),
+      });
+      const saveData = await saveRes.json();
+      if (!saveRes.ok) throw new Error(saveData.error || 'Falha ao salvar vídeo');
 
-        setHeroVideo(saveData.videoUrl);
-        setVideoMessage('Vídeo publicado no site com sucesso!');
-      };
-      reader.readAsDataURL(file);
+      setHeroVideo(saveData.videoUrl);
+      setVideoMessage('Vídeo publicado no site com sucesso!');
     } catch (err) {
       setVideoMessage(err.message || 'Erro ao enviar vídeo');
     } finally {
@@ -170,7 +162,7 @@ export default function AdminDashboard() {
     setVideoUploading(true);
     setVideoMessage('');
     try {
-      const res = await fetch('/api/site-video', { method: 'DELETE' });
+      const res = await adminFetch('/api/site-video', { method: 'DELETE' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Falha ao remover vídeo');
       setHeroVideo('');
@@ -195,13 +187,13 @@ export default function AdminDashboard() {
       };
 
       if (editingPerfume) {
-        await fetch(`/api/perfumes/${editingPerfume.id}`, {
+        await adminFetch(`/api/perfumes/${editingPerfume.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
       } else {
-        await fetch('/api/perfumes', {
+        await adminFetch('/api/perfumes', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -238,7 +230,7 @@ export default function AdminDashboard() {
       base_notes: perfume.base_notes || '',
       image_url: perfume.image_url || '',
       image_url_secondary: perfume.image_url_secondary || '',
-      stock: perfume.stock || 10,
+      stock: perfume.stock ?? 10,
       featured: perfume.featured || false,
       story: perfume.story || '',
     });
@@ -248,7 +240,7 @@ export default function AdminDashboard() {
   const handleDelete = async (id) => {
     if (!confirm('Tem certeza que deseja excluir este perfume?')) return;
     try {
-      await fetch(`/api/perfumes/${id}`, {
+      await adminFetch(`/api/perfumes/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
@@ -906,4 +898,23 @@ export default function AdminDashboard() {
       </footer>
     </div>
   );
+}
+
+async function adminFetch(url, options = {}) {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('Entre novamente.');
+  const headers = new Headers(options.headers);
+  headers.set('Authorization', 'Bearer ' + session.access_token);
+  const response = await fetch(url, { ...options, headers });
+  if (!response.ok) throw new Error('Operação recusada. Verifique suas permissões.');
+  return response;
+}
+
+function readUpload(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
+    reader.readAsDataURL(file);
+  });
 }
