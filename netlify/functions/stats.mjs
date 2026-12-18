@@ -1,8 +1,10 @@
+import { isAdmin } from '../../admin.mjs';
 import supabase from './utils/db-client.mjs';
 import { jsonResponse, preflightResponse, errorResponse } from './utils/http.mjs';
 
 export default async function handler(req) {
   if (req.method === 'OPTIONS') return preflightResponse();
+  if (!(await isAdmin(supabase, req.headers.get('Authorization')))) return jsonResponse({ error: 'Acesso negado' }, 403);
   if (req.method !== 'GET') return jsonResponse({ error: 'Metodo nao permitido' }, 405);
 
   try {

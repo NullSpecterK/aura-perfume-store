@@ -7,14 +7,21 @@ create table if not exists public.site_settings (
 
 alter table public.site_settings enable row level security;
 
-create policy "Leitura pública de site_settings"
-  on public.site_settings for select
-  using (true);
+drop policy if exists "Leitura pública de site_settings" on public.site_settings;
+drop policy if exists "Escrita via service role" on public.site_settings;
+revoke all on public.site_settings from public, anon, authenticated;
+grant select on public.site_settings to anon, authenticated;
+grant select, insert, update, delete on public.site_settings to service_role;
+create policy "Leitura pública de site_settings" on public.site_settings
+  for select to anon, authenticated using (key = 'hero_video');
+drop policy if exists settings_backend on public.site_settings;
+create policy settings_backend on public.site_settings for all to service_role
+  using (true) with check (key = 'hero_video');
 
-create policy "Escrita via service role"
-  on public.site_settings for all
-  using (true)
-  with check (true);
-
--- Bucket para vídeos (Dashboard > Storage > New bucket: "videos", public)
--- Bucket para imagens já deve existir como "images"
+do $$
+begin
+  if to_regclass('public.perfumes') is not null then
+    revoke insert, update, delete, truncate on public.perfumes from public, anon, authenticated;
+    grant select, insert, update, delete on public.perfumes to service_role;
+  end if;
+end $$;

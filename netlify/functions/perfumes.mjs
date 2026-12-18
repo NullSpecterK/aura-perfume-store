@@ -1,3 +1,4 @@
+import { isAdmin } from '../../admin.mjs';
 import supabase from './utils/db-client.mjs';
 import { jsonResponse, preflightResponse, errorResponse } from './utils/http.mjs';
 
@@ -11,6 +12,7 @@ function extractId(req) {
 
 export default async function handler(req) {
   if (req.method === 'OPTIONS') return preflightResponse();
+  if (req.method !== 'GET' && !(await isAdmin(supabase, req.headers.get('Authorization')))) return jsonResponse({ error: 'Acesso negado' }, 403);
 
   try {
     const id = extractId(req);

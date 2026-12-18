@@ -48,3 +48,7 @@ O projeto ainda está em desenvolvimento. Nunca publique a chave Service Role do
 - Preparação de comandos de desenvolvimento e build.
 
 © 2026 Aura Parfum.
+
+## Administração e validação
+
+Use npm ci e npm run build. No servidor configure SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY. O navegador usa VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY pública. O painel exige app_metadata.role igual a admin, atribuído por administrador em ambiente confiável. Aplique supabase/site_settings.sql em staging e verifique as políticas de storage dos buckets images e videos antes de publicar.
