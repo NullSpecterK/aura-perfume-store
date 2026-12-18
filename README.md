@@ -52,3 +52,5 @@ O projeto ainda está em desenvolvimento. Nunca publique a chave Service Role do
 ## Administração e validação
 
 Use npm ci e npm run build. No servidor configure SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY. O navegador usa VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY pública. O painel exige app_metadata.role igual a admin, atribuído por administrador em ambiente confiável. Aplique supabase/site_settings.sql em staging e verifique as políticas de storage dos buckets images e videos antes de publicar.
+
+O mesmo SQL instala reserve_upload. A cota é de 20 arquivos e 32 MiB por administrador por hora, com 4 MiB por arquivo. Os formatos admitidos são JPEG, PNG, WebP, AVIF, MP4 e WebM. Há conferência do cabeçalho binário, sem decodificação completa ou antivírus. Objetos novos usam nome gerado no servidor. Revise os limites do host antes de habilitar vídeos. Os endpoints de escrita exigem Bearer de administrador. Não conceda escrita direta nos buckets pelo navegador.

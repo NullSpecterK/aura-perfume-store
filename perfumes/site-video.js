@@ -43,7 +43,7 @@ export default async function handler(req, res) {
 
     if (req.method === 'PUT') {
       const { videoUrl } = req.body;
-      if (!videoUrl || typeof videoUrl !== 'string') {
+      if (!validVideo(videoUrl)) {
         return res.status(400).json({ error: 'URL do vídeo é obrigatória' });
       }
       await saveVideoSetting(videoUrl);
@@ -60,4 +60,13 @@ export default async function handler(req, res) {
     console.error('Site video API error:', err);
     res.status(500).json({ error: 'Erro interno' });
   }
+}
+
+function validVideo(value) {
+  const origin = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  try {
+    const url = new URL(value);
+    return url.protocol==='https:' && !url.username && !url.password && url.origin===new URL(origin).origin &&
+      /^\/storage\/v1\/object\/public\/videos\/hero\/[a-f0-9-]+\.(mp4|webm)$/.test(url.pathname);
+  } catch { return false; }
 }

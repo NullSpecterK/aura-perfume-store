@@ -1,4 +1,4 @@
-import { isAdmin } from '../../admin.mjs';
+import { isAdmin, validPerfume } from '../../admin.mjs';
 import supabase from './utils/db-client.mjs';
 import { jsonResponse, preflightResponse, errorResponse } from './utils/http.mjs';
 
@@ -51,6 +51,7 @@ export default async function handler(req) {
 
     if (req.method === 'POST') {
       const body = await req.json();
+      if (!validPerfume(body,true)) return jsonResponse({error:'Campos inválidos'},400);
       const {
         name, brand, description, price, original_price, olfactory_family,
         intensity, top_notes, heart_notes, base_notes, image_url,
@@ -74,6 +75,7 @@ export default async function handler(req) {
       const body = await req.json();
       const targetId = id || body.id;
       const { id: _omit, ...updates } = body;
+      if (!validPerfume(updates,false)) return jsonResponse({error:'Campos inválidos'},400);
       if (!targetId) return jsonResponse({ error: 'id e obrigatorio' }, 400);
 
       const { data, error } = await supabase

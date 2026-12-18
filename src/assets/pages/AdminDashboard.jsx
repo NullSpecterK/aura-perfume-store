@@ -230,7 +230,7 @@ export default function AdminDashboard() {
       base_notes: perfume.base_notes || '',
       image_url: perfume.image_url || '',
       image_url_secondary: perfume.image_url_secondary || '',
-      stock: perfume.stock || 10,
+      stock: perfume.stock ?? 10,
       featured: perfume.featured || false,
       story: perfume.story || '',
     });
